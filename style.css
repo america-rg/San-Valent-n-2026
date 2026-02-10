@@ -1,0 +1,117 @@
+/* --- Tu CSS actualizado y corregido --- */
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f8ff;
+    color: #333;
+    overflow: hidden; 
+}
+
+.game-container {
+    position: relative;
+    width: 800px;  /* Debe ser igual al width del canvas en el HTML */
+    height: 200px; /* Debe ser igual al height del canvas en el HTML */
+    margin: 0 auto; /* Esto lo centra en la página si quieres */
+    padding: 0;     /* Aseguramos que no haya espacio extra dentro */
+    overflow: hidden; /* Corta cualquier cosa que se salga del borde rosa */
+    border: 3px solid #ff69b4; /* El borde lo ponemos aquí para que envuelva a ambos */
+}
+
+h1 {
+    color: #ff69b4;
+    margin-bottom: 20px;
+}
+
+#startScreen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 800px; /* Tamaño exacto */
+    height: 200px; /* Tamaño exacto */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 230, 255, 1);
+    z-index: 10;
+}
+
+/* ESTO ES LO QUE SOLUCIONA TU PROBLEMA */
+.hidden {
+    display: none !important;
+}
+
+#startButton {
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+    transition: transform 0.2s;
+}
+
+#startButton:hover {
+    transform: scale(1.1);
+}
+
+canvas {
+    display: block; /* Quita un pequeño espacio que los navegadores ponen abajo */
+    background-color: #e0ffff;
+    border: none; /* Quitamos el borde del canvas porque ya lo tiene el contenedor */
+}
+
+/* Ajustado para que aparezca SOBRE el juego al final */
+#gameOverScreen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    
+    /* Esto pone tu imagen de fondo ocupando todo el cuadro */
+    background-image: url('final_together.png');
+    background-size: 100% 100%; /* Se estira para cubrir todo el canvas */
+    background-repeat: no-repeat;
+    
+    /* Esta es la opacidad rosita sobre la imagen */
+    background-color: rgba(255, 240, 245, 0.6); 
+    background-blend-mode: overlay; /* Mezcla el rosa con tu dibujo */
+}
+
+#gameOverScreen h2 {
+    color: #ff69b4;
+    font-size: 2em;
+    margin: 0;
+    /* Esto añade un sombreado blanco suave para que el texto resalte sobre tu dibujo */
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+#gameOverScreen p {
+    font-weight: bold;
+    color: #ff1493;
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+#restartButton {
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+}
